@@ -6,3 +6,11 @@
   command = "python3 comprobar_publicable.py sitio"
   # Solo publica cuando cambia la web (ahorra créditos de Netlify).
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- sitio netlify.toml comprobar_publicable.py"
+
+# Vistas previas y deploys de rama: siempre fallan a propósito, así nunca se publica
+# nada fuera de producción (regla de Guille, 27-11-2026). Producción = rama main.
+[context.deploy-preview]
+  command = "echo 'Vistas previas desactivadas (regla Nearscale)'; exit 1"
+
+[context.branch-deploy]
+  command = "echo 'Deploys de rama desactivados (regla Nearscale)'; exit 1"
