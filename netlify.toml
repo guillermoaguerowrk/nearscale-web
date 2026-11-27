@@ -1,0 +1,8 @@
+# Web de Nearscale (nearscale.es). Este repositorio SOLO contiene la web.
+# Netlify publica únicamente la carpeta sitio/ y antes pasa el guardián:
+# si encuentra algo que no es de web, la publicación falla y no se sube nada.
+[build]
+  publish = "sitio"
+  command = "python3 comprobar_publicable.py sitio"
+  # Solo publica cuando cambia la web (ahorra créditos de Netlify).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- sitio netlify.toml comprobar_publicable.py"

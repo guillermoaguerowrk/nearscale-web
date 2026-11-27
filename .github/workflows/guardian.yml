@@ -1,0 +1,15 @@
+# Guardián: en cada cambio comprueba que sitio/ solo tiene archivos de web.
+name: Guardián de publicación
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar sitio/
+        run: python3 comprobar_publicable.py sitio
