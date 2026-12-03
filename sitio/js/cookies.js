@@ -36,6 +36,25 @@
     document.head.appendChild(s);
   }
 
+  // Eventos de contacto: solo se envían si la persona aceptó (cargado = true); si no, no se hace nada.
+  // Nombres en GA4: clic_whatsapp, clic_correo, clic_telefono, envio_formulario_diagnostico.
+  function evento(nombre, el) {
+    if (!cargado || typeof window.gtag !== 'function') return;
+    window.gtag('event', nombre, { pagina: location.pathname, texto_enlace: ((el && el.textContent) || '').trim().slice(0, 60) });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h)) evento('clic_whatsapp', a);
+    else if (/^mailto:/i.test(h)) evento('clic_correo', a);
+    else if (/^tel:/i.test(h)) evento('clic_telefono', a);
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (f && f.matches && f.matches('form[data-diagnostico], #form-diagnostico')) evento('envio_formulario_diagnostico', f);
+  }, true);
+
   // Si retira el consentimiento: borrar las cookies _ga de este dominio y recargar para que no quede nada activo
   function borrarCookiesGA() {
     var dom = location.hostname.replace(/^www\./, '');
