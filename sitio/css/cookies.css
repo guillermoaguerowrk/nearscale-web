@@ -1,0 +1,31 @@
+/* Nearscale · aviso de cookies (dic-2026). Usa los colores y fuentes de estilo.css */
+.ck{position:fixed;left:var(--gut);right:var(--gut);bottom:calc(var(--gut) + env(safe-area-inset-bottom));z-index:90;margin:0 auto;max-width:720px;
+  background:var(--inv-bg);color:var(--inv-ink);border:1px solid #3A3A3C;border-radius:var(--radius);
+  box-shadow:0 20px 50px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
+.ck.ck-ver{opacity:1;transform:none}
+.ck[hidden]{display:none}
+.ck-in{display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:center;padding:22px 26px}
+.ck-titulo{grid-column:1/-1;margin:0;font:800 20px/1.1 var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.ck-titulo::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--inv-accent)}
+.ck-texto{margin:0;font-size:15px;line-height:1.55;color:var(--inv-muted)}
+.ck-texto a{color:var(--inv-ink);text-underline-offset:3px}
+.ck-botones{display:flex;gap:10px}
+/* Los dos botones, idénticos: rechazar cuesta lo mismo que aceptar */
+.ck-btn{appearance:none;cursor:pointer;min-width:118px;padding:14px 22px;border-radius:999px;font:600 15px/1 var(--body);
+  background:var(--inv-ink);color:var(--inv-bg);border:1px solid var(--inv-ink);transition:transform .2s,background .2s,color .2s}
+.ck-btn:hover{transform:translateY(-1px);background:var(--inv-accent);border-color:var(--inv-accent);color:#1D1D1F}
+.ck-btn:focus-visible{outline:2px solid var(--inv-accent);outline-offset:3px}
+.ck-abierto .cta-bar{transform:translateY(110%)}
+.foot .ck-link{appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.foot .ck-link:hover{color:var(--ink)}
+.legal table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+.legal th{font-weight:600;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.legal .tabla{overflow-x:auto}
+.legal .ck-link-btn{margin-top:8px}
+@media (max-width:640px){
+  .ck-in{grid-template-columns:1fr;padding:20px}
+  .ck-botones{display:grid;grid-template-columns:1fr 1fr}
+  .ck-btn{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.ck{transition:none}}

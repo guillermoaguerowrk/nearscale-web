@@ -694,3 +694,10 @@ csp = ("default-src 'self'; script-src 'self' " + " ".join(sorted(hashes)) + "; 
   Cache-Control: public, max-age=31536000, immutable
 """)
 print("ok", "preview" if PREVIEW else "netlify", sorted(str(p.relative_to(out)) for p in out.rglob("*.html")))
+
+# Aviso de cookies + Google Analytics (3-12-2026): se aplica sobre lo generado.
+# Añade js/cookies.js, css/cookies.css, la página /cookies/, el pie «Configurar cookies»,
+# los textos de privacidad y los dominios de Google en la CSP. Hosting: github (GitHub Pages).
+import subprocess
+subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "cookies" / "aplicar_cookies.py"),
+                str(out), str(pathlib.Path(__file__).parent / "cookies"), "github"], check=True)

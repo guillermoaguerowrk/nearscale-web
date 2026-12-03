@@ -1,0 +1,33 @@
+# Publica la web en GitHub Pages (nearscale.es) desde la rama main.
+# Solo sube la carpeta sitio/, y antes pasa el guardián: si encuentra algo que no es de web, no se publica nada.
+# Requisito (una sola vez, lo hace Guille): Settings > Pages > Source: «GitHub Actions».
+name: Publicar web (GitHub Pages)
+on:
+  push:
+    branches: [main]
+    paths: ["sitio/**", "comprobar_publicable.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guardián (solo archivos de web)
+        run: python3 comprobar_publicable.py sitio
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - id: deploy
+        uses: actions/deploy-pages@v4
