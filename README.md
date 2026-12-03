@@ -17,5 +17,5 @@ Regla: aquí no entra nada interno de la agencia ni de clientes (estado, gastos,
 ## Cookies y Google Analytics
 
 - `fuente/cookies/`: aviso de cookies (Aceptar / Rechazar), página `/cookies/` y textos de privacidad. `build.py` lo aplica al final; también se puede aplicar a mano: `python3 fuente/cookies/aplicar_cookies.py sitio fuente/cookies github`.
-- El ID de Google Analytics (G-…) va en `fuente/cookies/js/cookies.js` (y su copia en `sitio/js/cookies.js`). Mientras sea `G-XXXXXXXXXX`, el aviso no aparece y no se carga nada.
+- El ID de Google Analytics (G-CJRYD5DZ0X) va en `fuente/cookies/js/cookies.js` (y su copia en `sitio/js/cookies.js`). Mientras sea `G-XXXXXXXXXX`, el aviso no aparece y no se carga nada.
 - Google solo se carga si la persona pulsa «Aceptar» (LSSI art. 22.2).

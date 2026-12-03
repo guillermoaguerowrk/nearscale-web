@@ -5,7 +5,7 @@
    - Cualquier botón o enlace con [data-cookies] vuelve a abrir el aviso para cambiar la elección. */
 (function () {
   'use strict';
-  var GA_ID = 'G-XXXXXXXXXX'; // ID de medición de Google Analytics 4 (lo pone Guille)
+  var GA_ID = 'G-CJRYD5DZ0X'; // ID de medición de Google Analytics 4 (lo pone Guille)
   var KEY = 'ns-cookies';
   var DOCE_MESES = 365 * 24 * 60 * 60 * 1000;
   var H = document.documentElement;
