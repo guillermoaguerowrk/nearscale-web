@@ -121,11 +121,13 @@ def nav(key):
 </header>
 ''' + ('' if key == 'contacto' else f'<aside class="cta-bar" aria-label="Diagnóstico"><div class="wrap"><p><b>¿Por dónde empezar?</b> <span>Te decimos qué mejorar primero, sin coste.</span></p><a class="btn btn-accent" href="{href(key, "contacto")}">Pide tu diagnóstico{ARROW}</a></div></aside>\n')
 
+SOCIAL = '''<ul class="foot-social" aria-label="Redes sociales"><li><a href="https://www.instagram.com/nearscale" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@nearscale" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@nearscale" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.facebook.com/nearscale" target="_blank" rel="noopener">Facebook</a></li></ul>'''
+
 def footer(key):
     cats = "".join(f'<li><a href="{href(key, c["slug"])}">{c["h1"].split(" para ")[0]}</a></li>' for c in CATEGORIAS)
     return f'''<footer class="foot">
   <div class="wrap foot-grid">
-    <div class="foot-brand">{LOGO}<p>Marketing, inteligencia artificial y desarrollo web para empresas.<br>Con método y medición en cada paso.</p></div>
+    <div class="foot-brand">{LOGO}<p>Marketing, inteligencia artificial y desarrollo web para empresas.<br>Con método y medición en cada paso.</p>{SOCIAL}</div>
     <div><h2>Servicios</h2><ul>{cats}</ul></div>
     <div><h2>Nearscale</h2><ul><li><a href="{href(key, 'metodo')}">Cómo trabajamos</a></li><li><a href="{href(key, 'contacto')}">Contacto</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
     <div><h2>Legal</h2><ul><li><a href="{href(key, 'aviso-legal')}">Aviso legal</a></li><li><a href="{href(key, 'privacidad')}">Privacidad</a></li><li><span>Web sin cookies</span></li></ul></div>
@@ -509,6 +511,7 @@ def page_contacto():
     <div class="contact-actions contact-actions-lg rv">
       <a href="mailto:{EMAIL}?subject=Proyecto%20con%20Nearscale"><span><small>Correo</small><strong>{EMAIL}</strong></span>{ARROW}</a>
       <a class="alt" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener"><span><small>WhatsApp</small><strong>{TEL_VISIBLE}</strong></span>{ARROW}</a>
+      <p class="contact-social">También en redes: <a href="https://www.instagram.com/nearscale" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@nearscale" target="_blank" rel="noopener">TikTok</a>, <a href="https://www.youtube.com/@nearscale" target="_blank" rel="noopener">YouTube</a> y <a href="https://www.facebook.com/nearscale" target="_blank" rel="noopener">Facebook</a>.</p>
       <p class="contact-fine">Al escribirnos aceptas la <a href="{href(k, 'privacidad')}">política de privacidad</a>.</p>
     </div>
     <div class="rv" style="--d:1">
