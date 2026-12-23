@@ -123,7 +123,7 @@ PRINCIPIOS = [
   ("«Te garantizamos el doble de ventas»", "No prometemos cifras. Nos comprometemos con acciones, entregables, plazos y una medición honesta contra tu punto de partida."),
   ("«Pásanos tus contraseñas»", "Tus cuentas y tus datos son tuyos. Trabajamos con accesos delegados que puedes retirar cuando quieras."),
   ("«Nosotros gestionamos tu presupuesto de anuncios»", "La inversión publicitaria la pagas tú directamente a la plataforma. Ves cada euro y nadie lo mueve sin tu aprobación."),
-  ("«Lo hace la IA, no hace falta revisarlo»", "La IA trabaja rápido; una persona revisa. Nada sale en tu nombre sin pasar por ojos humanos."),
+  ("«Lo hace la IA, no hace falta revisarlo»", "La IA trabaja rápido; una persona la supervisa. Nada sale en tu nombre sin las reglas que tú apruebes."),
   ("«Mejor no te explico los detalles»", "Cada mejora va con su porqué, su precio y cómo vamos a saber si ha funcionado."),
   ("«Lo que construimos solo lo entendemos nosotros»", "Todo queda documentado y a tu nombre. Si un día dejamos de trabajar juntos, sigue funcionando."),
 ]
