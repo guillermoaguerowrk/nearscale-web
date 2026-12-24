@@ -741,3 +741,6 @@ h1,h2,h3,.display,b,strong{hyphens:none}
 .fn b>span.fn-l,.fn b>span.fn-s{color:inherit;font:inherit;letter-spacing:inherit;margin:0;opacity:1;text-transform:none}
 @media (max-width:480px){.fn b>span.fn-l{display:none}.fn b>span.fn-s{display:inline}}
 @media (min-width:481px){.fn b>span.fn-s{display:none}}
+
+/* «Sin coste ni compromiso» se lee sobre el botón negro */
+.contact-actions>a:not(.alt) small{color:#D1D1D6}
