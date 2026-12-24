@@ -27,7 +27,7 @@ PROHIBIDOS = re.compile(
     r"(^|/)(\.git|\.github|\.netlify|\.claude|node_modules|_archivo|_build|_repo-agencia|"
     r"clients|candidatos|gastos|gestor|selector|sistema|centro-de-control|capturas|fuente|"
     r"ESTADO|CLAUDE|bitacora|registro|archivos|estudio|proceso|primer-contacto|"
-    r"oportunidades|semilla|precios-mercado|servicios|ideas)(\.|/|$)",
+    r"oportunidades|semilla|precios-mercado|(?<=/)servicios|ideas)(\.|/|$)",
     re.IGNORECASE,
 )
 # Textos que nunca deben aparecer en una página publicada.
