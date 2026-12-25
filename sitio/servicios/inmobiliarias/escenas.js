@@ -65,12 +65,12 @@ function motor(document,window){/* Motor común de las escenas: Escena (hoy / co
   var $=function(i){return document.getElementById(i)};
   function pon(e,x){if(e.textContent!==x)e.textContent=x}
   function cuenta(N,m,t){var x='';N[m].forEach(function(n){if(t>=n[0])x=n[1]});pon($('narra'),x)}
-  var N={hoy:[[0,'Lunes. Abres la puerta a Hugo.'],[2000,'Martes. A Nerea.'],[4000,'Miércoles. A Elena.'],[6000,'Jueves. A Rafa.'],[8000,'Viernes. A Irene.'],[9800,'Cinco tardes para dar con Elena.']],
-    con:[[0,'Los cinco piden visita.'],[1400,'Contestan tres preguntas en el móvil.'],[5600,'Ves las cinco respuestas juntas.'],[7600,'El miércoles abres la puerta a Elena.']]},L=[].slice.call($('pus').children);
+  var N={hoy:[[0,'Lunes. Abres la puerta a Hugo.'],[2000,'Martes. A Nerea.'],[4000,'Miércoles. A Celia.'],[6000,'Jueves. A Rafa.'],[8000,'Viernes. A Irene.'],[9800,'Cinco tardes para dar con Celia.']],
+    con:[[0,'Los cinco piden visita.'],[1400,'Contestan tres preguntas en el móvil.'],[5600,'Ves las cinco respuestas juntas.'],[7600,'El miércoles abres la puerta a Celia.']]},L=[].slice.call($('pus').children);
   Escena({dura:{hoy:11200,con:10000},pinta:function(m,t){cuenta(N,m,t);
     L.forEach(function(l,i){var h=m==='hoy',s=l.classList.contains('si'),ha=h?t>=700+i*2000:t>=1500+i*800;
       l.classList.toggle('dice',ha);l.classList.toggle('abre',h?ha:s&&t>=7600);l.classList.toggle('cierra',h?t>=2000+i*2000&&!s:!s&&t>=6000)})}});
-  Herramienta({pasos:[0,1,2,2],pies:['La página del piso','El móvil de Elena','Tu lista de interesados','Tus mensajes']});
+  Herramienta({pasos:[0,1,2,2],pies:['La página del piso','El móvil de Celia','Tu lista de interesados','Tus mensajes']});
 })();
 })(ambito('visitas'),casos['visitas']=Object.create(window));
 (function(document,window){motor(document,window);var Escena=window.Escena,Pasos=window.Pasos,Herramienta=window.Herramienta;
@@ -78,8 +78,8 @@ function motor(document,window){/* Motor común de las escenas: Escena (hoy / co
   var $=function(i){return document.getElementById(i)};
   function pon(e,x){if(e.textContent!==x)e.textContent=x}
   function cuenta(N,m,t){var x='';N[m].forEach(function(n){if(t>=n[0])x=n[1]});pon($('narra'),x)}
-  var N={hoy:[[0,'Haces la foto deprisa y la subes.'],[1400,'Elena la abre en el móvil.'],[3800,'No se hace a la idea.'],[6200,'Pasa a otro piso.']],
-    con:[[0,'La misma foto, con luz.'],[1200,'Le ponemos muebles.'],[4200,'Y lo avisamos en la imagen.'],[7000,'La mancha sigue ahí.'],[9400,'Elena pide visita.']]};
+  var N={hoy:[[0,'Haces la foto deprisa y la subes.'],[1400,'Celia la abre en el móvil.'],[3800,'No se hace a la idea.'],[6200,'Pasa a otro piso.']],
+    con:[[0,'La misma foto, con luz.'],[1200,'Le ponemos muebles.'],[4200,'Y lo avisamos en la imagen.'],[7000,'La mancha sigue ahí.'],[9400,'Celia pide visita.']]};
   Escena({dura:{hoy:8200,con:11200},pinta:function(m,t){cuenta(N,m,t);var h=m==='hoy';
     $('mar').className='im-mar'+(h?' mal':'')+(h&&t>=6200?' pasa2':'')+(!h&&t>=1200?' pone':'')+(!h&&t>=7000&&t<9200?' mira2':'')}});
   Herramienta({pasos:[0,1,1,2],pies:['La foto original','La foto, con salón','La foto, con comedor','La pared, de cerca']});
