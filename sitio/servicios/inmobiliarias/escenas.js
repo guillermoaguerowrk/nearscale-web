@@ -54,10 +54,15 @@ function motor(document,window){/* Motor común de las escenas: Escena (hoy / co
   var $=function(i){return document.getElementById(i)};
   function pon(e,x){if(e.textContent!==x)e.textContent=x}
   function cuenta(N,m,t){var x='';N[m].forEach(function(n){if(t>=n[0])x=n[1]});pon($('narra'),x)}
-  var N={hoy:[[0,'Julián decide vender.'],[1200,'En su edificio ya hay carteles.'],[5600,'Todos de la misma agencia.'],[8600,'Y pone el suyo.']],
-    con:[[0,'Julián decide vender.'],[1400,'Busca cuánto vale su piso.'],[3000,'Abre tu página y te cuenta cómo es.'],[8300,'Te llegan sus datos.'],[10200,'El jueves vas a verlo.']]};
-  Escena({dura:{hoy:10500,con:12200},pinta:function(m,t){cuenta(N,m,t)}});
-  Herramienta({pasos:[0,1,1,2],pies:['La página, en el móvil de Julián','Tu panel','Su salón, antes y después','Tu panel, con los mensajes']});
+  var N={hoy:[[0,'Julián pasa por delante de tu oficina.'],[2600,'Solo ve pisos para comprar.'],[5200,'Y sigue andando.'],[7800,'Te enteras por su balcón.']],
+    con:[[0,'Julián pasa por delante de tu oficina.'],[2600,'Esta vez, el escaparate le habla a él.'],[4300,'Abre tu página y te cuenta cómo es.'],[7600,'Te llegan sus datos.'],[9200,'El jueves vas a verlo.'],[11400,'Y si te elige, el cartel es tuyo.']]},J=$('ju');
+  // Julián entra, se para delante del escaparate y, si no hay nada para él, sigue
+  Escena({dura:{hoy:10500,con:13800},pinta:function(m,t){cuenta(N,m,t);
+    var h=m==='hoy',a=Math.min(1,t/2400),b=h?Math.max(0,Math.min(1,(t-5200)/1500)):0,anda=a<1||b>0&&b<1;
+    J.style.setProperty('--x',(-14+a*82+b*44)+'%');J.style.setProperty('--p',anda?Math.sin(t/110)*24+'deg':'0deg');
+    J.classList.toggle('mira',t>=2400&&(!h||t<5200));J.classList.toggle('dice',t>=2700&&t<(h?5200:4300));J.classList.toggle('movil',!h&&t>=3700);
+    pon($('ju-d'),h?'Yo quiero vender el mío.':'Eso quería saber yo.');$('ba').classList.toggle('luz',!h&&t>=9200)}});
+  Herramienta({pasos:[0,1,1,2],pies:['La página, en el móvil de Julián','Tu panel','Su salón, en tu tableta','Tu panel, con los mensajes']});
 })();
 })(ambito('vender'),casos['vender']=Object.create(window));
 (function(document,window){motor(document,window);var Escena=window.Escena,Pasos=window.Pasos,Herramienta=window.Herramienta;
@@ -70,7 +75,7 @@ function motor(document,window){/* Motor común de las escenas: Escena (hoy / co
   Escena({dura:{hoy:11200,con:10000},pinta:function(m,t){cuenta(N,m,t);
     L.forEach(function(l,i){var h=m==='hoy',s=l.classList.contains('si'),ha=h?t>=700+i*2000:t>=1500+i*800;
       l.classList.toggle('dice',ha);l.classList.toggle('abre',h?ha:s&&t>=7600);l.classList.toggle('cierra',h?t>=2000+i*2000&&!s:!s&&t>=6000)})}});
-  Herramienta({pasos:[0,1,2,2],pies:['La página del piso','El móvil de Celia','Tu lista de interesados','Tus mensajes']});
+  Herramienta({pasos:[0,1,2,2],pies:['La página del piso, en el móvil de Celia','El móvil de Celia','Tu lista de interesados','Tus mensajes']});
 })();
 })(ambito('visitas'),casos['visitas']=Object.create(window));
 (function(document,window){motor(document,window);var Escena=window.Escena,Pasos=window.Pasos,Herramienta=window.Herramienta;
@@ -78,8 +83,8 @@ function motor(document,window){/* Motor común de las escenas: Escena (hoy / co
   var $=function(i){return document.getElementById(i)};
   function pon(e,x){if(e.textContent!==x)e.textContent=x}
   function cuenta(N,m,t){var x='';N[m].forEach(function(n){if(t>=n[0])x=n[1]});pon($('narra'),x)}
-  var N={hoy:[[0,'Haces la foto deprisa y la subes.'],[1400,'Celia la abre en el móvil.'],[3800,'No se hace a la idea.'],[6200,'Pasa a otro piso.']],
-    con:[[0,'La misma foto, con luz.'],[1200,'Le ponemos muebles.'],[4200,'Y lo avisamos en la imagen.'],[7000,'La mancha sigue ahí.'],[9400,'Celia pide visita.']]};
+  var N={hoy:[[0,'Haces la foto deprisa y la subes.'],[1000,'Celia se la manda a Marcos.'],[3900,'No se hacen a la idea.'],[6200,'Pasan a otro piso.']],
+    con:[[0,'La misma foto, con luz.'],[1200,'Le ponemos muebles.'],[4200,'Y lo avisamos en la imagen.'],[7000,'La mancha sigue ahí.'],[9400,'Quieren ir a verlo.']]};
   Escena({dura:{hoy:8200,con:11200},pinta:function(m,t){cuenta(N,m,t);var h=m==='hoy';
     $('mar').className='im-mar'+(h?' mal':'')+(h&&t>=6200?' pasa2':'')+(!h&&t>=1200?' pone':'')+(!h&&t>=7000&&t<9200?' mira2':'')}});
   Herramienta({pasos:[0,1,1,2],pies:['La foto original','La foto, con salón','La foto, con comedor','La pared, de cerca']});
@@ -93,7 +98,7 @@ function motor(document,window){/* Motor común de las escenas: Escena (hoy / co
   var N={hoy:[[0,'Semana 1. Publicas el piso.'],[2600,'Semana 2. Lo enseñas dos veces.'],[6400,'Semana 3. Tienes una oferta.'],[8000,'Pilar no lo sabía.']],
     con:[[0,'Semana 1. Publicas el piso.'],[1400,'Pilar lo ve.'],[2600,'Semana 2. Lo enseñas dos veces.'],[5200,'Y sabe qué dijeron.'],[6400,'Semana 3. Hay una oferta.'],[8000,'Ya podéis hablar de la oferta.']]};
   Escena({dura:{hoy:10000,con:9800},pinta:function(m,t){cuenta(N,m,t);$('par').className='im-par'+(m==='con'&&t>=300?' abre':'')}});
-  Herramienta({pasos:[0,1,1,2],pies:['Tu móvil','La página de Pilar','La página de Pilar, con la oferta','Lo que ve otro propietario']});
+  Herramienta({pasos:[0,1,1,2],pies:['Tu panel','La página de Pilar','La página de Pilar, con la oferta','Lo que ve otro propietario']});
 })();
 })(ambito('propietario'),casos['propietario']=Object.create(window));
 (function(document,window){motor(document,window);var Escena=window.Escena,Pasos=window.Pasos,Herramienta=window.Herramienta;
@@ -112,13 +117,51 @@ function motor(document,window){/* Motor común de las escenas: Escena (hoy / co
 })();
 })(ambito('llamadas'),casos['llamadas']=Object.create(window));
 (function(document,window){motor(document,window);var Escena=window.Escena,Pasos=window.Pasos,Herramienta=window.Herramienta;
+// Recorrido de 360 grados: pinta una imagen equirrectangular y se gira arrastrando, con flechas o solo.
+window.Tour360=function(caja,salas,alGirar){
+  var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,c=caja.querySelector('canvas'),g=c.getContext('webgl2',{alpha:false,powerPreference:'low-power'});
+  var yaw=0,pit=0,vy=0,sala='',tex={},activo=false,visible=true,tocado=false,raf=0,antes=0,listo=false;
+  if(!g){caja.classList.add('sin3d')}
+  var U={};
+  if(g){var P=g.createProgram(),s=function(t,x){var h=g.createShader(t);g.shaderSource(h,x);g.compileShader(h);g.attachShader(P,h)};
+    s(g.VERTEX_SHADER,'#version 300 es\nin vec2 p;out vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}');
+    s(g.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec2 v;uniform sampler2D t;uniform vec2 z,o;out vec4 f;void main(){vec3 d=normalize(vec3(v*z,1.));float a=cos(o.y),b=sin(o.y);d=vec3(d.x,d.y*a+d.z*b,d.z*a-d.y*b);f=vec4(textureLod(t,vec2(fract(.5+(atan(d.x,d.z)+o.x)/6.2831853),.5-asin(clamp(d.y,-1.,1.))/3.14159265),0.).rgb,1.);}');
+    g.linkProgram(P);g.useProgram(P);var q=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,q);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);var l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);U.z=g.getUniformLocation(P,'z');U.o=g.getUniformLocation(P,'o')}
+  function carga(k){if(!g||tex[k])return;tex[k]={};
+    fetch(salas[k].img).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return createImageBitmap(b)}).then(function(i){
+      var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,i);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);tex[k].t=t;pide()}).catch(function(){delete tex[k];caja.classList.add('sin3d')})}
+  function mide(){var r=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(w&&(c.width!==w||c.height!==h)){c.width=w;c.height=h}}
+  function campo(){return Math.tan((c.clientWidth>c.clientHeight*1.2?64:74)*Math.PI/360)}
+  function pinta(t){raf=0;if(!activo||!visible||!g)return;var dt=Math.min(50,t-antes||16);antes=t;var x=tex[sala]&&tex[sala].t;
+    if(!tocado&&!quieto)yaw+=dt*.00012;else if(Math.abs(vy)>.00002){yaw+=vy*dt;vy*=Math.pow(.94,dt/16)}else vy=0;
+    if(x){mide();var a=c.width/c.height,f=campo();g.viewport(0,0,c.width,c.height);g.bindTexture(g.TEXTURE_2D,x);g.uniform2f(U.z,a>1.2?f*a/1.2:f*a,a>1.2?f/1.2:f);g.uniform2f(U.o,yaw,pit);g.drawArrays(g.TRIANGLES,0,3);if(!listo){listo=true;caja.classList.add('listo')}}
+    if(alGirar)alGirar(salas[sala].plano+yaw*180/Math.PI);
+    if((!tocado&&!quieto)||vy)pide()}
+  function pide(){if(!raf)raf=requestAnimationFrame(pinta)}
+  function toca(){if(!tocado){tocado=true;caja.classList.add('tocado')}}
+  var d=null;
+  c.addEventListener('pointerdown',function(e){if(e.button)return;d={x:e.clientX,y:e.clientY,t:e.timeStamp};vy=0;c.setPointerCapture(e.pointerId);toca()});
+  c.addEventListener('pointermove',function(e){if(!d)return;var k=2*campo()/c.clientHeight,dx=(e.clientX-d.x)*k,dt=Math.max(8,e.timeStamp-d.t);yaw-=dx;vy=-dx/dt;if(e.pointerType==='mouse')pit=Math.max(-.7,Math.min(.7,pit+(e.clientY-d.y)*k));d={x:e.clientX,y:e.clientY,t:e.timeStamp};pide()});
+  function suelta(e){if(d&&e.timeStamp-d.t>90)vy=0;d=null;pide()}
+  c.addEventListener('pointerup',suelta);c.addEventListener('pointercancel',suelta);
+  c.addEventListener('keydown',function(e){var x={ArrowLeft:-.16,ArrowRight:.16}[e.key];if(!x)return;e.preventDefault();toca();yaw+=x;pide()});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(x){visible=x[x.length-1].isIntersecting;if(visible)pide()}).observe(c);
+  addEventListener('resize',pide);
+  return {prepara:function(){Object.keys(salas).forEach(carga)},entra:function(k){sala=k;yaw=salas[k].mira;pit=0;vy=0;activo=true;carga(k);if(alGirar)alGirar(salas[k].plano+yaw*180/Math.PI);pide()},sal:function(){activo=false}}};
+
 (function(){
   var $=function(i){return document.getElementById(i)};
   function pon(e,x){if(e.textContent!==x)e.textContent=x}
   function cuenta(N,m,t){var x='';N[m].forEach(function(n){if(t>=n[0])x=n[1]});pon($('narra'),x)}
-  var N={hoy:[[0,'Rocío abre el plano que le has mandado.'],[1500,'No sabe leerlo.'],[4000,'Pregunta. Y vuelve a preguntar.'],[6500,'Lo deja para otro día.']],
-    con:[[0,'El mismo plano.'],[1200,'Se levantan las paredes.'],[3000,'Entran los muebles.'],[4600,'Rocío entiende el piso.'],[9000,'Y pregunta por los acabados.']]};
-  Escena({dura:{hoy:8400,con:11000},pinta:function(m,t){cuenta(N,m,t);var c=m==='con';$('tres').className='im-esc3'+(c&&t>=500?' tumba':'')+(c&&t>=1400?' sube':'')+(c&&t>=3000?' llena':'')+(c&&t>=9400?' oscuro':'')}});
-  Herramienta({pasos:[0,1,1,2],pies:['Tu plano y tus materiales','El salón','El salón, con otros acabados','El recorrido, por la cocina']});
+  var N={hoy:[[0,'Rocío abre el plano que le has mandado.'],[1500,'No sabe leerlo.'],[3700,'Se lo explicas por mensaje.'],[6200,'Al final, lo deja.']],
+    con:[[0,'El mismo plano.'],[900,'Mismas medidas, y ya es un piso.'],[3800,'Se ve cómo es de verdad.'],[5900,'Rocío entra en el salón.'],[6900,'Te pregunta por el suelo.'],[8900,'Se lo enseñas cambiado.'],[11300,'Y quiere hablar del piso.']]};
+  Escena({dura:{hoy:8400,con:13400},pinta:function(m,t){cuenta(N,m,t);var c=m==='con';$('tres').className='im-esc3'+(c&&t>=900?' planta':'')+(c&&t>=3800?' real':'')+(c&&t>=5900?' dentro':'')+(c&&t>=9000?' oscuro':'')}});
+  // Recorrido: salas con su imagen, hacia dónde se mira al entrar y a qué ángulo del plano corresponde el centro
+  var B=document.querySelector('.banco'),caja=B.querySelector('.to-3'),punto=B.querySelector('.to-m i'),salas=[].slice.call(B.querySelectorAll('[data-sala]'));
+  var tour=window.Tour360(caja,{salon:{img:'/servicios/inmobiliarias/img/tour-salon.webp',mira:.75,plano:199},cocina:{img:'/servicios/inmobiliarias/img/tour-cocina.webp',mira:.1,plano:26.6}},function(g){punto.style.setProperty('--g',g.toFixed(1)+'deg')});
+  function entra(k){tour.entra(k);punto.dataset.en=k;salas.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.sala===k)})}
+  salas.forEach(function(b){b.addEventListener('click',function(){entra(b.dataset.sala)})});
+  Herramienta({pasos:[0,1,1,2],pies:['Tu plano y tus materiales','El salón','El salón, con otros acabados','El recorrido de 360°, en su móvil'],alPintar:function(e){if(e>=1)tour.prepara();if(e===3)entra('salon');else tour.sal()}});
 })();
 })(ambito('plano'),casos['plano']=Object.create(window));
