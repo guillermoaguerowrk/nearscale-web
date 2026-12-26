@@ -211,7 +211,7 @@
 @media(max-width:860px){
  .voz{grid-template-columns:minmax(0,1fr);gap:18px}.onda{height:92px;gap:4px;margin:6px 0 12px}.v-q{font-size:16px}.v-d{font-size:27px;min-height:3.24em}
  .v-tel.tel{height:196px!important;border-width:6px;border-radius:28px}.v-tel .tp{padding:16px 18px}.v-tel .gr{font-size:26px;margin-top:5px}.campos{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.campo{margin-top:9px;min-height:47px;font-size:16px}.campo span{font-size:13px}.v-tel .hueco{font-size:15px}.voz .mov{grid-column:auto;grid-row:auto}
- .duda{margin-bottom:14px}.fichas{gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.ficha{height:372px;padding:15px 13px 0}.ficha h3{font-size:19px}.nota{flex-wrap:wrap;gap:3px 8px;font-size:14px}.nota .est{width:80px}.res{font-size:14px;margin-top:11px;padding-top:10px}.res .sin{font-size:13px;padding:4px 8px}.contesta{padding:7px 10px}
+ .duda{margin-bottom:14px}.fichas{gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.ficha{height:428px;padding:15px 13px 0}.ficha h3{font-size:19px}.nota{flex-wrap:wrap;gap:3px 8px;font-size:14px}.nota .est{width:80px}.res{font-size:14px;margin-top:11px;padding-top:10px}.res .sin{font-size:13px;padding:4px 8px}.contesta{padding:7px 10px}
  .cit{grid-template-columns:minmax(0,1fr);gap:18px}.notas{height:206px}.nt{padding:11px 14px;font-size:15px;width:78%}.nt small{font-size:13px;margin-bottom:1px}.n2{top:68px}.n3{top:138px}
  .agenda li{height:52px;grid-template-columns:58px minmax(0,1fr);font-size:16px}.hu{height:42px}.pz{flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;padding:0 13px;font-size:15px}.pz span{font-size:14px}.pz.choca.on{transform:translate(16px,12px) rotate(3deg)}
  .wb{grid-template-columns:minmax(0,1fr) 190px;gap:14px}.pw{height:348px!important;border-width:6px}.wb .mov{grid-column:auto;grid-row:auto}.preguntas li{grid-template-columns:minmax(0,1fr);align-content:center;min-height:110px;gap:7px}.preguntas b{font-size:22px}.preguntas p{font-size:15px}
@@ -284,6 +284,7 @@
  .w-li{margin:0 10px}.w-es{inset:12px;gap:7px}.w1 b{font-size:29px}.w-ob{padding:22px 18px}.w-ob>b{font-size:27px}.w-bl{padding:9px}.w-bl>span{left:9px;top:8px;font-size:12.5px;right:4px}:is(.w4,.w5,.w6) b{font-size:13.5px}.w3 .disco{width:150px;margin:-75px 0 0 -75px}.w-mo{width:124px;height:236px;right:12px}.b-web:is([data-e="2"],[data-e="3"]) .w2{width:150px}}
 @media(max-width:600px){.b-agenda{grid-template-columns:100%}}
 @media(max-width:374px){:is(.w4,.w5,.w6) b{font-size:11.5px}.b-web .w-bl{padding:7px}}
+@media(max-width:350px){.ficha{height:525px}}
 
 /* Escenas de Reformas. Marca de ejemplo: Reformas Lino (petróleo #0B4A52, agua #D8F0EC, mostaza #E2B33C, tinta #06292E) */
 .rf-dib{display:block;width:100%;height:100%}.rf-dib path{transition:fill .6s}.g3{--az:#1F4A50;--mu:#5A3B26;--su:#8C857A;--gr:#C79A4B;--pa:#EFE8DC}.g2{--mu2:#7A2F22}.g4{--mu2:#8A6A3C}.g5{--az:#D9A48F;--mu:#F2EEE6;--su:#CFC4B2}
